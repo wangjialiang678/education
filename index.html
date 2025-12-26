@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>超级个体计划 | AI原生时代成长方案</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#F9F8F6', // 米白色/高级纸张感
+                            dark: '#1A1A1A', // 深炭灰
+                            accent: '#6B6B6B', // 中灰
+                            line: '#E5E4E0', // 分割线颜色
+                            gold: '#D4AF37' // 暗金点缀
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', '"Playfair Display"', 'serif'],
+                        sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #F9F8F6;
+            color: #1A1A1A;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 动画类 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 细微的磨砂玻璃效果 */
+        .glass-nav {
+            background: rgba(249, 248, 246, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* 文本选择颜色 */
+        ::selection {
+            background: #D8D8D8;
+            color: #000;
+        }
+
+        /* 隐藏滚动条但保留功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .luxury-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E5E4E0, transparent);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gray-200">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <div class="font-serif text-xl tracking-widest font-semibold">SUPER INDIVIDUAL</div>
+            <div class="hidden md:flex space-x-10 text-xs tracking-[0.2em] uppercase font-medium text-brand-accent">
+                <a href="#overview" class="hover:text-brand-dark transition-colors">概述</a>
+                <a href="#philosophy" class="hover:text-brand-dark transition-colors">理念</a>
+                <a href="#structure" class="hover:text-brand-dark transition-colors">体系</a>
+                <a href="#contact" class="hover:text-brand-dark transition-colors">申请</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex flex-col justify-center items-center px-6 text-center pt-20">
+        <div class="reveal">
+            <p class="text-xs md:text-sm tracking-[0.3em] uppercase text-brand-accent mb-6">AI Native Era · High Net Worth Family Support</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light leading-tight mb-8 text-brand-dark">
+                超级个体计划
+            </h1>
+            <div class="w-16 h-[1px] bg-black mx-auto mb-8"></div>
+            <p class="font-sans font-light text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                面向高净值家庭的全年成长支持方案。<br>
+                构建内在动力，连接真实世界。
+            </p>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
+            <i data-lucide="arrow-down" class="w-6 h-6 font-thin"></i>
+        </div>
+    </header>
+
+    <!-- Section 1: Introduction (Apple-style minimalism) -->
+    <section id="overview" class="py-32 px-6 lg:px-24 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="font-serif text-4xl md:text-5xl leading-tight mb-8">
+                    不仅仅是教育，<br>
+                    而是一种<span class="italic text-gray-400">存在方式</span>。
+                </h2>
+            </div>
+            <div class="reveal delay-200">
+                <p class="text-gray-600 text-lg leading-loose font-light mb-6">
+                    在AI快速发展的时代，我们帮助孩子逐步建立稳定的内在动力、真实的创造能力，以及与现实世界的有效连接。
+                </p>
+                <p class="text-gray-600 text-lg leading-loose font-light">
+                    我们不提供速成的短期课程，而是通过项目实践、持续陪伴与真实世界体验，支持孩子形成一种能够长期自我成长的能力结构。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="luxury-line max-w-7xl mx-auto"></div>
+
+    <!-- Section 2: The Why (Insight) -->
+    <section class="py-32 bg-[#F5F4F1]">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h3 class="font-serif text-3xl italic mb-4 text-brand-accent">The Core Insight</h3>
+                <h2 class="text-3xl md:text-4xl font-light">问题的核心不在于“能力不够”</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <!-- Insight 1 -->
+                <div class="reveal p-8 border border-gray-200/50 rounded-2xl bg-white/50 backdrop-blur-sm hover:bg-white transition-all duration-500">
+                    <div class="mb-6 flex justify-center text-brand-accent">
+                        <i data-lucide="battery-warning" class="w-8 h-8 stroke-1"></i>
+                    </div>
+                    <h4 class="font-serif text-xl mb-4">动力缺失</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">资源充足，但方向模糊。<br>完成任务，却无投入感。</p>
+                </div>
+                <!-- Insight 2 -->
+                <div class="reveal delay-100 p-8 border border-gray-200/50 rounded-2xl bg-white/50 backdrop-blur-sm hover:bg-white transition-all duration-500">
+                    <div class="mb-6 flex justify-center text-brand-accent">
+                        <i data-lucide="bot" class="w-8 h-8 stroke-1"></i>
+                    </div>
+                    <h4 class="font-serif text-xl mb-4">AI 迷茫</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">面对快速变化的世界，<br>不知道如何参与其中。</p>
+                </div>
+                <!-- Insight 3 -->
+                <div class="reveal delay-200 p-8 border border-gray-200/50 rounded-2xl bg-white/50 backdrop-blur-sm hover:bg-white transition-all duration-500">
+                    <div class="mb-6 flex justify-center text-brand-accent">
+                        <i data-lucide="fingerprint" class="w-8 h-8 stroke-1"></i>
+                    </div>
+                    <h4 class="font-serif text-xl mb-4">价值感</h4>
+                    <p class="text-sm text-gray-500 leading-relaxed">尚未建立“我能做到、我在创造”<br>的真实体验。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Principles (Editorial Style) -->
+    <section id="philosophy" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-4 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl mb-6">基本立场</h2>
+                <div class="h-[1px] w-12 bg-black mb-6"></div>
+                <p class="text-brand-accent uppercase tracking-widest text-xs">Our Principles</p>
+            </div>
+            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+                <div class="reveal">
+                    <h3 class="font-serif text-2xl mb-3">非结果导向</h3>
+                    <p class="text-gray-600 font-light leading-relaxed">不以升学或结果为唯一导向。关注长期成长能力，而非短期指标。</p>
+                </div>
+                <div class="reveal">
+                    <h3 class="font-serif text-2xl mb-3">AI 是工具</h3>
+                    <p class="text-gray-600 font-light leading-relaxed">AI 是放大器，用来支持思考与创造，绝非替代判断。</p>
+                </div>
+                <div class="reveal">
+                    <h3 class="font-serif text-2xl mb-3">尊重个体差异</h3>
+                    <p class="text-gray-600 font-light leading-relaxed">不提供标准路径。每个孩子的兴趣、节奏与方向不同，方案保持极致弹性。</p>
+                </div>
+                <div class="reveal">
+                    <h3 class="font-serif text-2xl mb-3">真实世界优先</h3>
+                    <p class="text-gray-600 font-light leading-relaxed">真正的成长，来自与现实问题、真实人群和真实反馈的深度接触。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Structure (Bento Grid / Luxury Layout) -->
+    <section id="structure" class="py-32 bg-white text-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-24 reveal">
+                <p class="text-xs tracking-[0.3em] uppercase text-gray-400 mb-4">The System</p>
+                <h2 class="font-serif text-4xl md:text-5xl">并行式支持系统</h2>
+            </div>
+
+            <!-- Module 1: Core -->
+            <div class="reveal mb-12 bg-[#F9F8F6] rounded-3xl p-10 lg:p-16 flex flex-col lg:flex-row gap-12 items-start lg:items-center">
+                <div class="flex-1">
+                    <span class="inline-block py-1 px-3 border border-black rounded-full text-xs uppercase tracking-wider mb-6">Module 01</span>
+                    <h3 class="font-serif text-3xl md:text-4xl mb-6">个人项目孵化</h3>
+                    <p class="text-gray-600 text-lg font-light leading-relaxed mb-8">
+                        每半年完成 1 个深度个人项目。<br>
+                        基于真实兴趣与问题，而非包装需求。从公益开源到商业尝试，利用 AI 工作流将想法变为现实。
+                    </p>
+                    <ul class="space-y-3 font-light text-gray-500">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-3 text-black"></i> 项目结构与目标设计</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-3 text-black"></i> AI 工具与工作流支持</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-3 text-black"></i> 原型构建与现实反馈</li>
+                    </ul>
+                </div>
+                <div class="w-full lg:w-1/3 aspect-square bg-[#EAE8E3] rounded-2xl flex items-center justify-center">
+                    <i data-lucide="rocket" class="w-24 h-24 text-gray-400 stroke-[0.5]"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Module 2 -->
+                <div class="reveal p-10 bg-[#F9F8F6] rounded-3xl flex flex-col justify-between min-h-[400px]">
+                    <div>
+                        <span class="inline-block py-1 px-3 border border-gray-300 rounded-full text-xs uppercase tracking-wider mb-6">Module 02</span>
+                        <h3 class="font-serif text-2xl mb-4">教练式陪伴</h3>
+                        <p class="text-gray-500 font-light leading-relaxed">
+                            定期一对一交流，聚焦内在动力与目标澄清。提供稳定、无评判的成长空间。
+                        </p>
+                    </div>
+                    <div class="mt-8 flex justify-end">
+                        <i data-lucide="heart-handshake" class="w-12 h-12 text-gray-300 stroke-[0.8]"></i>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="reveal delay-100 p-10 bg-[#1A1A1A] text-white rounded-3xl flex flex-col justify-between min-h-[400px]">
+                    <div>
+                        <span class="inline-block py-1 px-3 border border-gray-600 rounded-full text-xs uppercase tracking-wider mb-6">Module 03</span>
+                        <h3 class="font-serif text-2xl mb-4">真实世界体验</h3>
+                        <p class="text-gray-400 font-light leading-relaxed">
+                            Shadow / Apprentice 模式。每月一次，理解真实运作逻辑，与高能人士有效交流。
+                        </p>
+                    </div>
+                    <div class="mt-8 flex justify-end">
+                        <i data-lucide="eye" class="w-12 h-12 text-gray-600 stroke-[0.8]"></i>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="reveal delay-200 p-10 bg-[#F9F8F6] rounded-3xl flex flex-col justify-between min-h-[400px]">
+                    <div>
+                        <span class="inline-block py-1 px-3 border border-gray-300 rounded-full text-xs uppercase tracking-wider mb-6">Module 04</span>
+                        <h3 class="font-serif text-2xl mb-4">假期沉浸式体验</h3>
+                        <p class="text-gray-500 font-light leading-relaxed">
+                            黑客松与夏令营。以高强度实践为主，快速建立信心与行动力，激发而非筛选。
+                        </p>
+                    </div>
+                    <div class="mt-8 flex justify-end">
+                        <i data-lucide="zap" class="w-12 h-12 text-gray-300 stroke-[0.8]"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Outcomes (Textural) -->
+    <section class="py-32 px-6 max-w-4xl mx-auto text-center">
+        <div class="reveal">
+            <h2 class="font-serif text-3xl md:text-4xl mb-12">关于升学与未来</h2>
+            <div class="space-y-6 text-lg md:text-xl font-light leading-relaxed text-gray-700">
+                <p>我们不承诺具体的升学结果。</p>
+                <p>但我们相信，<br>真实的项目成果、清晰的成长经历、难以复制的个人路径，</p>
+                <p class="font-normal text-black italic">是长期能力自然外溢的结果。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Selection -->
+    <section class="py-24 border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="reveal md:w-1/2">
+                <h3 class="font-serif text-3xl mb-4">仅限筛选制参与</h3>
+                <p class="text-gray-500 font-light">年度名额严格限制，确保交付深度。<br>创始人将深度参与关键环节。</p>
+            </div>
+            <div class="reveal md:w-1/2 flex flex-col gap-4">
+                <div class="flex items-center text-gray-400 text-sm">
+                    <i data-lucide="x" class="w-4 h-4 mr-2"></i> 不适合追求短期成果的家庭
+                </div>
+                <div class="flex items-center text-gray-400 text-sm">
+                    <i data-lucide="x" class="w-4 h-4 mr-2"></i> 不适合将项目视为履历包装的家庭
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-[#1A1A1A] text-[#F9F8F6] py-32 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="reveal">
+                <p class="text-sm tracking-[0.4em] uppercase text-gray-500 mb-8">Conclusion</p>
+                <h2 class="font-serif text-3xl md:text-5xl leading-tight mb-12">
+                    这不是一条更快的路，<br>
+                    而是一条<span class="text-gray-400">更稳、更真实</span>的路。
+                </h2>
+                <p class="font-light text-gray-400 mb-16 leading-relaxed">
+                    当面对未来的不确定性时，<br>
+                    我们希望孩子具备继续行动、继续创造、继续成长的能力。
+                </p>
+                
+                <a href="#" class="inline-block border border-white/20 hover:border-white hover:bg-white hover:text-black transition-all duration-300 px-10 py-4 text-sm tracking-widest uppercase">
+                    申请加入计划
+                </a>
+            </div>
+
+            <div class="mt-32 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 uppercase tracking-widest">
+                <span>&copy; 2024 Super Individual Plan</span>
+                <span class="mt-4 md:mt-0">Designed for Future Generation</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+
+        // 滚动动画逻辑
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>

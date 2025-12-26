@@ -1,0 +1,380 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+
+// -----------------------------------------------------------------------------
+// 数据内容 (Content Source) - 严格遵循原始内容
+// -----------------------------------------------------------------------------
+const content = {
+  title: "超级个体计划",
+  subtitle: "AI 原生时代 · 高净值家庭全年成长支持方案",
+  sections: [
+    {
+      id: "overview",
+      title: "一、项目概述",
+      content: [
+        "超级个体计划是一项面向高净值家庭的全年成长支持方案，旨在帮助孩子在 AI 快速发展的时代中，逐步建立稳定的内在动力、真实的创造能力，以及与现实世界的有效连接。",
+        "我们并非提供短期课程或技能培训，而是通过项目实践、持续陪伴与真实世界体验，支持孩子形成一种能够长期自我成长的能力结构。"
+      ]
+    },
+    {
+      id: "why",
+      title: "二、为什么要有这个计划",
+      content: [
+        "在与大量家庭的长期交流中，我们反复看到一些共通现象：",
+      ],
+      list: [
+        "孩子资源充足，但动力不足、方向模糊",
+        "能完成学业与任务，但缺乏投入感与成就感",
+        "面对 AI 与快速变化的世界，不知道如何参与其中",
+        "家长投入很多，却难以判断：现在的努力，是否真的对孩子未来有帮助"
+      ],
+      commentary: "我们认为，问题的核心不在于“能力不够”，而在于：孩子尚未在真实世界中建立起“我能做到、我在创造、我有价值”的稳定体验。"
+    },
+    {
+      id: "stance",
+      title: "三、我们的基本立场",
+      preface: "在设计这个全年计划时，我们坚持以下原则：",
+      items: [
+        { title: "不以升学或结果为唯一导向", desc: "我们关注的是长期成长能力，而非短期指标。" },
+        { title: "不把 AI 当作学习目标", desc: "AI 是工具与放大器，用来支持孩子的思考与创造，而不是替代判断。" },
+        { title: "尊重个体差异，不提供标准路径", desc: "每个孩子的兴趣、节奏与方向不同，方案必须保持足够的弹性。" },
+        { title: "真实世界优先于模拟环境", desc: "真正的成长，来自与现实问题、真实人群和真实反馈的接触。" }
+      ]
+    },
+    {
+      id: "goals",
+      title: "四、培养目标：我们希望孩子获得什么",
+      preface: "超级个体计划并不试图塑造某一种“理想画像”，而是支持孩子在三个维度上稳步发展：",
+      columns: [
+        {
+          head: "独立的个体能力",
+          points: ["能够主动探索兴趣", "能将想法转化为实际行动", "对自己的选择承担责任"]
+        },
+        {
+          head: "AI 时代的人机协作能力",
+          points: ["理解 AI 的能力边界", "学会将 AI 作为辅助工具与“超级助手”", "在技术加持下，放大个人优势"]
+        },
+        {
+          head: "面对不确定性的行动能力",
+          points: ["不回避复杂与变化", "通过项目与实践不断修正判断", "在尝试中形成信心与方向感"]
+        }
+      ]
+    },
+    {
+      id: "structure",
+      title: "五、全年服务结构（并行式支持系统）",
+      preface: "本计划并非线性课程，而是全年并行运作的成长支持系统。",
+      modules: [
+        {
+          name: "模块一｜个人项目孵化（全年核心）",
+          desc: "每位学员每半年完成 1 个深度个人项目。项目基于真实兴趣与问题，而非包装需求。",
+          details: "支持内容：项目结构与目标设计 / AI 工具与工作流支持 / 原型构建与现实反馈 / 项目复盘与成果呈现",
+          subDetails: "项目类型包括：公益、开源项目 / 校园或社区实际应用 / 产品或应用的商业化尝试"
+        },
+        {
+          name: "模块二｜教练式陪伴与状态支持",
+          desc: "为学员配备专属教练，定期一对一交流。",
+          details: "聚焦：内在动力 / 目标澄清 / 面对挫折时的应对方式",
+          subDetails: "提供稳定、无评判的成长空间；同时引导学员使用 AI 工具进行日常反思与记录，帮助其逐步形成自我观察与自我调整的能力。"
+        },
+        {
+          name: "模块三｜真实世界体验（Shadow / Apprentice）",
+          desc: "每月一次真实世界体验。",
+          details: "学员在参与前将进行充分准备：行业背景调研 / 问题设计与假设思考 / 在活动后完成观察与总结输出",
+          subDetails: "目标并非社交曝光，而是培养：理解真实运作逻辑、与高能人士进行有效交流的能力。"
+        },
+        {
+          name: "模块四｜假期沉浸式体验",
+          desc: "寒暑假期间设置沉浸式项目（黑客松 / 夏令营）。",
+          details: "以高强度实践为主，快速建立信心与行动力。",
+          subDetails: "假期活动不作为筛选机制，而是体验与激发。"
+        }
+      ]
+    },
+    {
+      id: "outcome",
+      title: "六、关于升学与成果呈现",
+      content: [
+        "我们理解升学与未来选择的重要性，也尊重家长的现实考量。",
+        "本计划不承诺具体升学结果，但可以支持孩子形成：真实、可验证的项目成果；清晰、可讲述的成长经历；对招生官或未来导师而言，难以复制的个人路径。",
+        "我们将其视为长期能力的自然外溢结果，而非设计目标。"
+      ]
+    },
+    {
+      id: "participation",
+      title: "七、服务方式与参与原则",
+      list: [
+        "小规模、筛选制参与",
+        "年度名额有限，确保交付深度",
+        "创始人深度参与关键环节"
+      ],
+      rejection: "不适合以下家庭：只追求短期成果 / 将项目视为履历包装 / 希望快速“改变孩子”"
+    },
+    {
+      id: "conclusion",
+      title: "八、结语",
+      content: [
+        "超级个体计划并非一条“更快的路”，而是一条更稳、更真实、也更需要耐心的路。",
+        "我们更关心的是：",
+        "当孩子面对未来的不确定性时，是否具备继续行动、继续创造、继续成长的能力。"
+      ]
+    }
+  ]
+};
+
+// -----------------------------------------------------------------------------
+// 组件设计
+// -----------------------------------------------------------------------------
+
+const FadeIn = ({ children, delay = 0, className = "" }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 15 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-50px" }}
+    transition={{ duration: 0.8, delay, ease: "easeOut" }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+const Divider = () => (
+  <motion.div 
+    initial={{ scaleX: 0 }}
+    whileInView={{ scaleX: 1 }}
+    viewport={{ once: true }}
+    transition={{ duration: 1.2, ease: "easeInOut" }}
+    className="w-12 h-[1px] bg-stone-300 my-16 mx-auto"
+  />
+);
+
+const SectionNumber = ({ children }) => (
+  <span className="block text-xs font-serif tracking-widest text-stone-400 mb-6 uppercase">
+    {children}
+  </span>
+);
+
+export default function SuperIndividualPlan() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  return (
+    <div className="min-h-screen bg-[#F9F8F4] text-[#2C2C2C] font-sans selection:bg-stone-200 selection:text-stone-900 overflow-x-hidden">
+      {/* 顶部阅读进度条 - 极简 */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2px] bg-stone-300 origin-left z-50 opacity-50"
+        style={{ scaleX }}
+      />
+
+      <div className="max-w-3xl mx-auto px-8 md:px-12 py-24 md:py-32 relative">
+        
+        {/* 头部：极其克制，纯文字 */}
+        <header className="mb-32 md:mb-48 text-center">
+          <FadeIn>
+            <h2 className="text-xs md:text-sm font-serif tracking-[0.2em] text-stone-500 mb-6">
+              AI 原生时代 · 高净值家庭全年成长支持方案
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium tracking-tight leading-tight text-stone-900">
+              超级个体计划
+            </h1>
+          </FadeIn>
+        </header>
+
+        {/* 模块一：概述 */}
+        <section className="mb-32">
+          <FadeIn>
+            <SectionNumber>01 / 概述</SectionNumber>
+            <div className="prose prose-stone prose-lg md:prose-xl leading-relaxed text-stone-700 font-serif">
+              {content.sections[0].content.map((p, i) => (
+                <p key={i} className={i === 0 ? "mb-8 first-letter:float-left first-letter:text-5xl first-letter:pr-3 first-letter:font-serif first-letter:text-stone-900" : ""}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </FadeIn>
+        </section>
+
+        <Divider />
+
+        {/* 模块二：为什么 */}
+        <section className="mb-32">
+          <FadeIn>
+            <SectionNumber>02 / 背景</SectionNumber>
+            <h3 className="text-2xl font-serif mb-10 text-stone-800">为什么要有这个计划</h3>
+            <p className="text-stone-600 mb-8 leading-relaxed">
+              {content.sections[1].content[0]}
+            </p>
+            <ul className="space-y-4 mb-10 pl-4 border-l border-stone-300">
+              {content.sections[1].list.map((item, i) => (
+                <li key={i} className="text-stone-700 italic font-serif">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="bg-white/50 p-8 border border-stone-100 rounded-sm">
+              <p className="text-stone-800 font-medium leading-loose">
+                {content.sections[1].commentary}
+              </p>
+            </div>
+          </FadeIn>
+        </section>
+
+        {/* 模块三：立场 - 网格布局 */}
+        <section className="mb-32">
+          <FadeIn>
+            <SectionNumber>03 / 立场</SectionNumber>
+            <h3 className="text-2xl font-serif mb-12 text-stone-800">我们的基本立场</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+              {content.sections[2].items.map((item, i) => (
+                <div key={i}>
+                  <h4 className="text-lg font-serif text-stone-900 mb-3 pb-2 border-b border-stone-200 inline-block">
+                    {item.title}
+                  </h4>
+                  <p className="text-stone-600 text-sm leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        </section>
+
+        <Divider />
+
+        {/* 模块四：目标 - 竖向排列，强调清晰 */}
+        <section className="mb-32">
+          <FadeIn>
+            <SectionNumber>04 / 目标</SectionNumber>
+            <h3 className="text-2xl font-serif mb-6 text-stone-800">我们希望孩子获得什么</h3>
+            <p className="text-stone-500 mb-12 font-light">
+              {content.sections[3].preface}
+            </p>
+            <div className="space-y-16">
+              {content.sections[3].columns.map((col, i) => (
+                <div key={i} className="group">
+                  <h4 className="text-xl font-serif text-stone-800 mb-4 group-hover:text-stone-500 transition-colors duration-500">
+                    {col.head}
+                  </h4>
+                  <div className="flex flex-wrap gap-3">
+                    {col.points.map((pt, j) => (
+                      <span key={j} className="text-sm text-stone-600 bg-white px-3 py-1.5 border border-stone-100 rounded-sm">
+                        {pt}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        </section>
+
+        {/* 模块五：服务结构 - 最详尽的部分 */}
+        <section className="mb-32">
+          <FadeIn>
+            <SectionNumber>05 / 结构</SectionNumber>
+            <h3 className="text-2xl font-serif mb-12 text-stone-800">全年并行运作的成长支持系统</h3>
+            <div className="space-y-20">
+              {content.sections[4].modules.map((mod, i) => (
+                <div key={i} className="relative pl-0 md:pl-8">
+                  {/* 装饰线条 */}
+                  <div className="absolute left-0 top-2 bottom-0 w-[1px] bg-stone-200 hidden md:block" />
+                  <div className="absolute left-[-3px] top-[10px] w-[7px] h-[7px] bg-stone-300 rounded-full hidden md:block" />
+                  
+                  <h4 className="text-lg font-bold text-stone-800 mb-3 tracking-wide">
+                    {mod.name.split("｜")[0]} <span className="font-normal font-serif text-stone-500 ml-2">{mod.name.split("｜")[1]}</span>
+                  </h4>
+                  <p className="text-stone-700 mb-4 leading-relaxed font-serif">
+                    {mod.desc}
+                  </p>
+                  <div className="text-sm text-stone-500 space-y-2">
+                    <p>{mod.details}</p>
+                    {mod.subDetails && (
+                      <p className="italic opacity-80">{mod.subDetails}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        </section>
+
+        {/* 模块六 & 七： 成果与原则 - 散文式排版 */}
+        <section className="mb-24">
+           <FadeIn>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+              <div>
+                <SectionNumber>06 / 成果</SectionNumber>
+                <div className="space-y-6 text-stone-700 leading-relaxed text-sm md:text-base">
+                  {content.sections[5].content.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <SectionNumber>07 / 原则</SectionNumber>
+                <ul className="space-y-3 mb-8">
+                  {content.sections[6].list.map((li, i) => (
+                    <li key={i} className="flex items-start text-stone-700 text-sm md:text-base">
+                      <span className="mr-3 opacity-30">/</span> {li}
+                    </li>
+                  ))}
+                </ul>
+                <div className="bg-stone-100 p-5 rounded-sm">
+                  <p className="text-xs text-stone-500 leading-relaxed">
+                    {content.sections[6].rejection}
+                  </p>
+                </div>
+              </div>
+            </div>
+           </FadeIn>
+        </section>
+
+        {/* 结语：极简，留白 */}
+        <section className="py-24 md:py-32 text-center">
+          <FadeIn>
+            <div className="w-10 h-[1px] bg-stone-800 mx-auto mb-12"></div>
+            <div className="space-y-6 font-serif text-lg md:text-xl text-stone-800 leading-loose">
+              <p>超级个体计划并非一条“更快的路”，</p>
+              <p>而是一条更稳、更真实、也更需要耐心的路。</p>
+            </div>
+            <div className="mt-16 text-stone-500 text-sm font-light">
+              <p>我们更关心的是：</p>
+              <p className="mt-4 text-stone-800">当孩子面对未来的不确定性时，</p>
+              <p className="mt-2 text-stone-800">是否具备继续行动、继续创造、继续成长的能力。</p>
+            </div>
+          </FadeIn>
+        </section>
+
+        {/* Footer: 纯功能性，无存在感 */}
+        <footer className="pt-24 border-t border-stone-200 flex flex-col items-center">
+          <p className="text-xs text-stone-400 font-serif tracking-widest uppercase mb-4">
+            The Super Individual Plan
+          </p>
+          <p className="text-xs text-stone-300">
+            © {new Date().getFullYear()} All Rights Reserved.
+          </p>
+        </footer>
+
+      </div>
+      
+      {/* 全局样式补充：确保字体渲染 */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Inter:wght@300;400&display=swap');
+        
+        body {
+          font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, h4, .font-serif {
+          font-family: 'Noto Serif SC', serif;
+        }
+      `}</style>
+    </div>
+  );
+}
